@@ -50,7 +50,7 @@ header.top{background:var(--ground);color:#fff;padding-top:env(safe-area-inset-t
 .btn.ghost{border:1.5px solid #5B7090;color:#fff}
 .btn.ghost:hover{border-color:#fff}
 .shot{margin:0}
-.shot img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.shot img,.shot video{display:block;width:100%;height:auto;aspect-ratio:1200/1070;object-fit:cover;background:#E9EAEC;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
 .shot figcaption{font-size:13px;line-height:1.5;color:#A9B8CC;margin-top:12px}
 .shot figcaption b{color:#E8EEF7;font-weight:600}
 section{padding-block:clamp(44px,6vw,88px)}
@@ -138,8 +138,12 @@ section.credits .credit{margin-top:0}
       <div class="cta"><a class="btn primary" href="#approach">How it works</a><a class="btn ghost" href="https://github.com/TRUST-umn">Our code</a></div>
     </div>
     <figure class="shot">
-      <img src="img/sim-hero.jpg" width="1324" height="1182" alt="A simulated catheter in a patient's cerebral arteries, shaded from purple to yellow where it presses on the vessel wall">
-      <figcaption><b>Our simulator at work.</b> A catheter, modeled as a flexible rod, inside one patient's cerebral arteries. Color shows how hard it presses against the vessel wall (purple none, yellow highest). Anatomy from the <a href="#data-credit">TopBrain 2025 dataset</a>.</figcaption>
+      <video id="hero-video" width="1200" height="1070" autoplay muted loop playsinline preload="auto" poster="video/steersight-hero-poster.jpg" aria-label="A simulated catheter advancing through a patient's cerebral arteries, shaded from purple to yellow where it presses on the vessel wall">
+        <source src="video/steersight-hero.webm" type="video/webm">
+        <source src="video/steersight-hero.mp4" type="video/mp4">
+        <img src="video/steersight-hero-poster.jpg" alt="A simulated catheter in a patient's cerebral arteries, shaded from purple to yellow where it presses on the vessel wall">
+      </video>
+      <figcaption><b>Our simulator at work.</b> A catheter, modeled as a flexible rod, advances through one patient's cerebral arteries. Color shows how hard it presses against the vessel wall (purple none, yellow highest). Anatomy from the <a href="#data-credit">TopBrain 2025 dataset</a>.</figcaption>
     </figure>
   </div>
 </header>
@@ -248,5 +252,11 @@ section.credits .credit{margin-top:0}
   </div>
 </footer>
 
+<script>
+(function(){var v=document.getElementById('hero-video');if(!v)return;
+var q=window.matchMedia('(prefers-reduced-motion: reduce)');
+function apply(){if(q.matches){v.removeAttribute('autoplay');v.pause();v.controls=true;}else{v.controls=false;var p=v.play();if(p&&p.catch)p.catch(function(){});}}
+apply();if(q.addEventListener)q.addEventListener('change',apply);})();
+</script>
 </body>
 </html>
