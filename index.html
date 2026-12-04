@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SteerWise</title>
+<meta name="description" content="SteerWise: endovascular robots that see ahead. World-model-guided robotics for stroke thrombectomy, at the University of Minnesota.">
+<meta property="og:title" content="SteerWise">
+<meta property="og:description" content="Endovascular robots that see ahead.">
+<link rel="icon" href="steerwise-avatar.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, but a research group's: confident, precise, no hype
+   IDEA a simulator's view of the brain's arteries: surface meshes, a catheter, predicted paths
+   PICTURE meshed cerebral arteries, a catheter reaching for a clot, rollouts fanning ahead of its tip
+   COLOUR navy ground for the hero, white below; arterial coral for the catheter, accents and the one call to action;
+          UMN gold only as a nod: the catheter's marker bands and thin header and footer rules
+   TYPE Inter throughout, heavy for display (matches the wordmark's Inter Display)
+   LAYOUT laptop: hero text left, picture right and large; phone: text, then picture, then sections stacked */
+:root{color-scheme:light dark;--ground:#0B1F3A;--cta:#E8473C;--bg:light-dark(#FFFFFF,#0A1628);--ink:light-dark(#0B1F3A,#E8EEF7);--soft:light-dark(#4A5B73,#A9B8CC);--rule:light-dark(#DDE3EB,#22354F);--tint:light-dark(#F2F5F9,#0F2038);--gold:#FFCC33;--accent:light-dark(#D23B31,#FF8378)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header.top{background:var(--ground);color:#fff;padding-top:env(safe-area-inset-top,0px);border-top:3px solid var(--gold)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:clamp(16px,2vw,26px) 4px;flex-wrap:wrap}
+.nav img{height:clamp(48px,5vw,72px);width:auto;display:block}
+.nav nav{display:flex;gap:22px;flex-wrap:wrap;font-size:15px;font-weight:500}
+.nav nav a{text-decoration:none;opacity:.85}
+.nav nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(28px,5vw,72px) clamp(36px,6vw,88px)}
+.hero h1{font-size:clamp(40px,5.6vw,68px);line-height:1.04;letter-spacing:-.025em;font-weight:800;margin:0 0 20px}
+.hero p{font-size:clamp(17px,1.5vw,20px);color:#C9D6E8;margin:0 0 28px;max-width:34em}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 20px;border-radius:8px;font-weight:600;font-size:16px;text-decoration:none;min-height:44px}
+.btn.primary{background:var(--cta);color:#fff}
+.btn.primary:hover{background:#D23B31}
+.btn.ghost{border:1.5px solid #5B7090;color:#fff}
+.btn.ghost:hover{border-color:#fff}
+.shot{margin:0}
+.shot img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.shot figcaption{font-size:13px;line-height:1.5;color:#A9B8CC;margin-top:12px}
+.shot figcaption b{color:#E8EEF7;font-weight:600}
+section{padding-block:clamp(44px,6vw,88px)}
+section+section{border-top:1px solid var(--rule)}
+h2{font-size:clamp(28px,3.2vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 14px;font-weight:800}
+.lead{font-size:19px;color:var(--soft);max-width:44em;margin:0 0 36px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.three h3{font-size:20px;margin:14px 0 8px;letter-spacing:-.01em}
+.three p{margin:0;color:var(--soft)}
+.ico{width:56px;height:56px;border-radius:12px;background:var(--tint);display:grid;place-items:center}
+.ico svg{width:34px;height:34px}
+.loop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:8px;counter-reset:st}
+.st{position:relative;padding:22px 26px 24px;background:var(--tint);border-radius:12px;margin-right:28px}
+.st:last-child{margin-right:0}
+.st:not(:last-child)::after{content:"";position:absolute;right:-22px;top:50%;width:16px;height:16px;border-top:3px solid var(--accent);border-right:3px solid var(--accent);transform:translateY(-50%) rotate(45deg)}
+.st b{display:block;font-size:22px;letter-spacing:-.01em;margin-bottom:6px}
+.st p{margin:0;color:var(--soft);font-size:16px}
+.back{margin-top:16px;color:var(--soft);font-size:15px}
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.why p{margin:0 0 16px}
+.quote{font-size:clamp(30px,3.6vw,46px);font-weight:800;letter-spacing:-.02em;line-height:1.08;color:var(--accent);margin:0 0 12px}
+.team p{max-width:46em}
+footer{background:var(--ground);color:#C9D6E8;font-size:15px;padding-bottom:env(safe-area-inset-bottom,0px)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:32px}
+footer img{height:30px;width:auto}
+footer a{color:#fff}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.three,.loop,.why{grid-template-columns:minmax(0,1fr)}.st{margin:0 0 30px}.st:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-23px;transform:translateX(-50%) rotate(135deg)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.5vw,32px);align-items:start}
+.figs figure{margin:0}
+.figs .frame{background:#fff;border:1px solid var(--rule);border-radius:12px;overflow:hidden;aspect-ratio:4/3;display:grid;place-items:center}
+.figs img{width:100%;height:100%;object-fit:contain;display:block}
+.figs figcaption{font-size:15px;color:var(--soft);margin-top:12px}
+.figs figcaption b{color:var(--ink)}
+.credit{font-size:13px;color:var(--soft);margin-top:22px}
+.people{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:8px}
+.person{padding:20px 20px 22px;background:var(--tint);border-radius:12px;border-top:3px solid var(--accent)}
+.person b{display:block;font-size:18px;letter-spacing:-.01em;line-height:1.25}
+.person span{display:block;color:var(--soft);font-size:15px;margin-top:6px}
+.person a{font-size:14px;font-weight:600;color:var(--ink);text-underline-offset:3px;display:inline-block;margin-top:10px}
+h3.sub,h4.sub{font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:40px 0 14px}
+.people.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:calc(50% + 12px)}
+.people.two .person{border-top-color:var(--rule)}
+footer{border-top:3px solid var(--gold)}
+footer .umn{color:#fff;font-weight:600}
+@media(max-width:1000px){.people{grid-template-columns:repeat(2,minmax(0,1fr))}.people.two{max-width:none}}
+@media(max-width:860px){.figs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.people,.people.two{grid-template-columns:minmax(0,1fr)}}
+.students{margin-top:8px}
+.crew{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:clamp(14px,2vw,22px);margin-top:8px}
+.crew div{text-align:center}
+.crew i{display:block;width:84px;height:84px;margin:0 auto 10px;border-radius:50%;background:var(--tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 84'%3E%3Ccircle cx='42' cy='33' r='14' fill='%23A9B8CC'/%3E%3Cpath d='M16 76c3-16 14-24 26-24s23 8 26 24' fill='%23A9B8CC'/%3E%3C/svg%3E") center/cover;box-shadow:inset 0 0 0 2px var(--rule)}
+.crew b{display:block;font-size:15px;line-height:1.3}
+.crew span{display:block;font-size:13px;color:var(--soft);line-height:1.4;margin-top:2px}
+.crew.alumni i{width:64px;height:64px}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--soft)}
+.eyebrow::before{content:"";width:22px;height:3px;background:var(--gold);border-radius:2px}
+.quote::after{content:"";display:block;width:56px;height:3px;background:var(--gold);border-radius:2px;margin-top:18px}
+.people:not(.two) .person{border-top-color:var(--gold)}
+.st b::before{content:"";display:block;width:18px;height:3px;background:var(--gold);border-radius:2px;margin-bottom:12px}
+.shot img{box-shadow:0 18px 50px rgba(0,0,0,.35),0 0 0 1px rgba(255,204,51,.0)}
+.btn.ghost:hover{border-color:var(--gold)}
+.nav nav a:hover{text-decoration-color:var(--gold)}
+.credit{font-size:13px;line-height:1.55;color:var(--soft);margin-top:24px;max-width:62em;padding-left:14px;border-left:3px solid var(--gold)}
+.credit p{margin:0 0 6px}
+.credit b{color:var(--ink)}
+.credit a,.shot figcaption a{text-underline-offset:2px}
+.credit-short{font-size:13px;color:var(--soft);margin-top:18px}
+.credit-short a{text-underline-offset:2px}
+section.credits{padding-block:28px 36px}
+section.credits .credit{margin-top:0}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap nav">
+    <a href="#" aria-label="SteerWise home"><img src="steerwise-logo-dark.svg" alt="SteerWise"></a>
+    <nav><a href="#approach">Approach</a><a href="#work">Early work</a><a href="#why">Why stroke</a><a href="#team">Team</a><a href="https://github.com/TRUST-umn">GitHub</a></nav>
+  </div>
+  <div class="wrap hero">
+    <div>
+      <h1>Endovascular robots that see ahead.</h1>
+      <p>SteerWise is building world-model-guided robotics for stroke thrombectomy: robots that predict how a catheter and the vessels around it will respond before they steer.</p>
+      <div class="cta"><a class="btn primary" href="#approach">How it works</a><a class="btn ghost" href="https://github.com/TRUST-umn">Our code</a></div>
+    </div>
+    <figure class="shot">
+      <img src="img/sim-hero.jpg" width="1324" height="1182" alt="A simulated catheter in a patient's cerebral arteries, shaded from purple to yellow where it presses on the vessel wall">
+      <figcaption><b>Our simulator at work.</b> A catheter, modeled as a flexible rod, inside one patient's cerebral arteries. Color shows how hard it presses against the vessel wall (purple none, yellow highest). Anatomy from the <a href="#data-credit">TopBrain 2025 dataset</a>.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+<section id="approach">
+  <div class="wrap">
+    <p class="eyebrow">Approach</p>
+    <h2>A model of the patient, inside the loop</h2>
+    <p class="lead">Steering a catheter through the brain's arteries means predicting how a thin, flexible device will bend and press against vessel walls that are only partly visible during the procedure. SteerWise puts that prediction in software, so a robot can act on it.</p>
+    <div class="three">
+      <div>
+        <div class="ico"><svg viewBox="0 0 34 34" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"><path d="M4 26 12 8l8 16 10-14"/><path d="M4 26h26M12 8l8 16M12 8l18 2M20 24l10-14" stroke="var(--ink)" stroke-width="1.2" opacity=".5"/></svg></div>
+        <h3>World model</h3>
+        <p>A patient-specific simulation built from the patient's own imaging: the vessel tree, the catheter, and how the two interact. It is kept in step with the procedure as it unfolds.</p>
+      </div>
+      <div>
+        <div class="ico"><svg viewBox="0 0 34 34" fill="none" stroke-width="2" stroke-linecap="round"><path d="M5 27c6 0 6-9 12-9s6-9 12-9" stroke="var(--accent)"/><circle cx="29" cy="9" r="2.5" fill="var(--accent)" stroke="none"/><path d="M5 21v12M2 27h6" stroke="var(--ink)" opacity=".5"/></svg></div>
+        <h3>Intraoperative robotics</h3>
+        <p>A robot that steers the catheter, guided by what it senses during the procedure, with the clinician supervising and able to take over at any moment.</p>
+      </div>
+      <div>
+        <div class="ico"><svg viewBox="0 0 34 34" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"><rect x="4" y="6" width="26" height="18" rx="2"/><path d="M12 29h10M17 24v5" /><path d="M9 19c4 0 4-7 8-7s4 4 8 4" stroke="var(--accent)" stroke-width="2"/></svg></div>
+        <h3>Digital twin and bench</h3>
+        <p>The same software runs against a full simulation of the procedure and against physical vessel phantoms on the bench, so every method is tested, and measured, long before it is near a patient.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="work">
+  <div class="wrap">
+    <p class="eyebrow">Early work</p>
+    <h2>From our simulator</h2>
+    <p class="lead">Every picture on this page comes from SurgicalTwin, the open simulator and digital twin we are building for this work.</p>
+    <div class="figs">
+      <figure><div class="frame"><img src="img/sim-angiogram.jpg" width="1100" height="1151" loading="lazy" alt="A simulated angiogram of the brain's arteries with one middle cerebral branch missing where it is blocked"></div>
+        <figcaption><b>What the clinician sees.</b> A simulated angiogram with the middle cerebral artery blocked, computed from the patient's scan.</figcaption></figure>
+      <figure><div class="frame"><img src="img/sim-alignment.jpg" width="1100" height="707" loading="lazy" alt="A simulated procedure room: an imaging view, the patient's model with alignment arrows, and a robot beside the table"></div>
+        <figcaption><b>Lining up the model.</b> Keeping the patient-specific model aligned with the live procedure.</figcaption></figure>
+      <figure><div class="frame"><img src="img/sim-physics.jpg" width="1100" height="1018" loading="lazy" alt="A wireframe vessel with a simulated catheter inside it"></div>
+        <figcaption><b>Physics inside.</b> The catheter and a deformable vessel wall, simulated together.</figcaption></figure>
+    </div>
+    <p class="credit-short">Anatomy from the TopBrain 2025 dataset; see <a href="#data-credit">image credits</a>.</p>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap why">
+    <div>
+      <p class="eyebrow">Why stroke</p>
+      <p class="quote">Every minute counts.</p>
+      <p style="color:var(--soft)">In a major stroke, the sooner blood flow is restored, the more of the brain can be saved.</p>
+    </div>
+    <div>
+      <p>Mechanical thrombectomy, removing the clot with a catheter guided through the arteries, is one of the most effective treatments for major strokes. It takes a specialist team and a specialized center, and many patients live far from one.</p>
+      <p>Robots that understand the anatomy they are working in could make the procedure safer and more consistent, help less experienced operators, and one day bring it closer to where patients are.</p>
+    </div>
+  </div>
+</section>
+
+<section id="team" class="team">
+  <div class="wrap">
+    <p class="eyebrow">Team</p>
+    <h2>Who we are</h2>
+    <p class="lead">SteerWise brings together computer science, mechanical and electrical engineering, neurosurgery and cardiovascular research at the University of Minnesota.</p>
+    <div class="people">
+      <div class="person"><b>Karthik Desingh, PhD</b><span>Assistant Professor, Computer Science &amp; Engineering<br>Robotics: Perception and Manipulation (RPM) Lab</span><a href="https://karthikdesingh.com">karthikdesingh.com</a></div>
+      <div class="person"><b>Andrew W. Grande, MD</b><span>Professor of Neurosurgery<br>Cerebrovascular and endovascular neurosurgeon</span><a href="https://med.umn.edu/bio/andrew-grande">Faculty profile</a></div>
+      <div class="person"><b>Daniel F. Keefe, PhD</b><span>Distinguished University Teaching Professor; Professor, Computer Science &amp; Engineering<br>Interactive Visualization Lab (IV/LAB)</span><a href="https://ivlab.cs.umn.edu">ivlab.cs.umn.edu</a></div>
+      <div class="person"><b>Timothy M. Kowalewski, PhD</b><span>Associate Professor, Mechanical Engineering &amp; Electrical Engineering<br>Medical Robotics and Devices Lab</span><a href="https://mrdlab.github.io">mrdlab.github.io</a></div>
+    </div>
+    <h3 class="sub">Key collaborators</h3>
+    <div class="people two">
+      <div class="person"><b>Michael Loushin, MD</b><span>Professor of Anesthesiology<br>Associate Director, Visible Heart&reg; Laboratories</span><a href="https://med.umn.edu/bio/michael-loushin">Faculty profile</a></div>
+      <div class="person"><b>Javier Navarro Rueda, PhD</b><span>Assistant Professor of Surgery<br>Visible Heart&reg; Laboratories</span><a href="https://med.umn.edu/bio/javier-navarro-rueda">Faculty profile</a></div>
+    </div>
+
+    <h3 class="sub">Students</h3>
+    <p style="color:var(--soft);max-width:46em;margin:0 0 20px">SteerWise is built by an amazing team of more than twenty graduate and undergraduate researchers, who design the simulator, build the robots, run the bench experiments and write the papers.</p>
+    <!-- Placeholders: replace each card's name and role; add a photo with <i style="background-image:url(img/people/name.jpg)"></i> -->
+    <h4 class="sub" style="margin-top:8px;font-size:13px">Graduate students</h4>
+    <div class="crew"><div><i></i><b>Student Name</b><span>PhD student · Department</span></div><div><i></i><b>Student Name</b><span>PhD student · Department</span></div><div><i></i><b>Student Name</b><span>PhD student · Department</span></div><div><i></i><b>Student Name</b><span>PhD student · Department</span></div><div><i></i><b>Student Name</b><span>PhD student · Department</span></div><div><i></i><b>Student Name</b><span>PhD student · Department</span></div><div><i></i><b>Student Name</b><span>PhD student · Department</span></div><div><i></i><b>Student Name</b><span>PhD student · Department</span></div><div><i></i><b>Student Name</b><span>PhD student · Department</span></div><div><i></i><b>Student Name</b><span>PhD student · Department</span></div><div><i></i><b>Student Name</b><span>PhD student · Department</span></div><div><i></i><b>Student Name</b><span>PhD student · Department</span></div></div>
+    <h4 class="sub" style="font-size:13px">Undergraduate researchers</h4>
+    <div class="crew"><div><i></i><b>Student Name</b><span>Undergraduate · Major</span></div><div><i></i><b>Student Name</b><span>Undergraduate · Major</span></div><div><i></i><b>Student Name</b><span>Undergraduate · Major</span></div><div><i></i><b>Student Name</b><span>Undergraduate · Major</span></div><div><i></i><b>Student Name</b><span>Undergraduate · Major</span></div><div><i></i><b>Student Name</b><span>Undergraduate · Major</span></div></div>
+    <h4 class="sub" style="font-size:13px">Alumni</h4>
+    <div class="crew alumni"><div><i></i><b>Student Name</b><span>Degree, year · Now at …</span></div><div><i></i><b>Student Name</b><span>Degree, year · Now at …</span></div><div><i></i><b>Student Name</b><span>Degree, year · Now at …</span></div><div><i></i><b>Student Name</b><span>Degree, year · Now at …</span></div><div><i></i><b>Student Name</b><span>Degree, year · Now at …</span></div><div><i></i><b>Student Name</b><span>Degree, year · Now at …</span></div></div>
+    <p style="margin-top:36px">We work in the open where we can. Our code, simulators and tools are on <a href="https://github.com/TRUST-umn">GitHub</a>.</p>
+  </div>
+</section>
+<section class="credits" aria-label="Image credits">
+  <div class="wrap">
+    <div class="credit" id="data-credit">
+      <p><b>Image data.</b> The anatomy in every image on this page comes from TopBrain Challenge Organizers, <a href="https://doi.org/10.5281/zenodo.16878417"><i>TopBrain Challenge Data Release</i></a> (Zenodo, 2025, doi:10.5281/zenodo.16878417), case 008, released by the <a href="https://topbrain2025.grand-challenge.org">TopBrain 2025 challenge</a> and used here for non-commercial research.</p>
+      <p>Please cite: Yang K, Shi P, Huang H, et al. &ldquo;TopBrain segmentation challenge for whole brain vessel anatomy.&rdquo; <a href="https://www.medrxiv.org/content/10.64898/2026.05.28.26354312v1">medRxiv, 2026</a>; and Yang K, Musio F, Ma Y, et al. &ldquo;Benchmarking the CoW with the TopCoW challenge: topology-aware anatomical segmentation of the Circle of Willis for CTA and MRA.&rdquo; <a href="https://arxiv.org/abs/2312.17670">arXiv:2312.17670</a>.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="steerwise-logo-dark.svg" alt="SteerWise">
+    <div><span class="umn">University of Minnesota</span> · <a href="https://github.com/TRUST-umn">GitHub</a><br>SteerWise is a research project at the University of Minnesota.</div>
+  </div>
+</footer>
+
+</body>
+</html>
