@@ -20,9 +20,9 @@ It writes four files into the current directory:
 
 | File | Goes to |
 |---|---|
-| `steersight-logo.svg` | this repo's root, and `profile/` in `TRUST-umn/.github` |
+| `steersight-logo.svg` | this repo's root, and `profile/` in `steersight/.github` |
 | `steersight-logo-dark.svg` | this repo's root (navy background; the header and link preview) |
-| `steersight-logo-ondark.svg` | `profile/` in `TRUST-umn/.github` (transparent, for GitHub's dark mode) |
+| `steersight-logo-ondark.svg` | `profile/` in `steersight/.github` (transparent, for GitHub's dark mode) |
 | `steersight-avatar.svg` | this repo's root (the org avatar and the favicon) |
 
 With the defaults, the output matches the committed files byte for byte.
