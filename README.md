@@ -1,6 +1,6 @@
-# SteerWise website
+# SteerSight website
 
-The public landing page for SteerWise, served by GitHub Pages from this
+The public landing page for SteerSight, served by GitHub Pages from this
 repository's `main` branch. It is one static page, `index.html`, with the
 logo files beside it; there is no build step.
 
@@ -9,6 +9,6 @@ Bold's S, and the catheter follows the glyph's skeleton):
 
 | File | Use |
 |---|---|
-| `steerwise-logo.svg` | the wordmark, on light backgrounds |
-| `steerwise-logo-dark.svg` | the wordmark on its navy background |
-| `steerwise-avatar.svg` | the square mark: the org avatar and the favicon |
+| `steersight-logo.svg` | the wordmark, on light backgrounds |
+| `steersight-logo-dark.svg` | the wordmark on its navy background |
+| `steersight-avatar.svg` | the square mark: the org avatar and the favicon |
