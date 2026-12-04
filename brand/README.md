@@ -27,6 +27,10 @@ It writes four files into the current directory:
 
 With the defaults, the output matches the committed files byte for byte.
 
+`steersight-avatar.png` (1000 × 1000, in this folder) is the avatar as a PNG,
+for places that don't take SVG, such as the GitHub org's profile picture. To
+remake it, screenshot `steersight-avatar.svg` at 1000 × 1000 in a browser.
+
 ## Settings
 
 All are environment variables:
