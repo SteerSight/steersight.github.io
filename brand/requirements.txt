@@ -1,0 +1,6 @@
+fonttools==4.69.1
+matplotlib==3.11.2
+numpy==2.5.5
+scikit-image==0.26.0
+scipy==1.18.1
+uharfbuzz==0.57.0

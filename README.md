@@ -12,3 +12,8 @@ Bold's S, and the catheter follows the glyph's skeleton):
 | `steersight-logo.svg` | the wordmark, on light backgrounds |
 | `steersight-logo-dark.svg` | the wordmark on its navy background |
 | `steersight-avatar.svg` | the square mark: the org avatar and the favicon |
+| `og-image.png` | the link preview image |
+| `video/` | the simulator hero video and its poster frame |
+
+`brand/` holds the logo generator and the layout for `og-image.png`; see
+[brand/README.md](brand/README.md) to regenerate or tweak them.
